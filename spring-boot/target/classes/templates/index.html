@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Dawn的网站</title>
+    </head>
+    <body>
+        <header id="header">
+            <div>
+                <nav>
+                    <a id="login_bt" href="javascript:;">登录</a>
+                </nav>
+            </div>
+        </header>
+
+
+        <script>
+            const login_bt = document.getElementById("login_bt");
+            login_bt.addEventListener("click", function(e){
+                location.assign("/login")
+            });
+        </script>
+
+        <h1>你好，我是dawn</h1>
+    </body>
+</html>

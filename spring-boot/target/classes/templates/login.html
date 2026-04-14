@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用户登录</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            padding: 20px;
+        }
+
+        .login-container {
+            display: flex;
+            width: 100%;
+            max-width: 900px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        .login-left {
+            flex: 1;
+            background: linear-gradient(to bottom right, #6a11cb, #2575fc);
+            color: white;
+            padding: 50px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .login-left h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .login-left p {
+            font-size: 16px;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        .features {
+            margin-top: 30px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .feature-item i {
+            margin-right: 10px;
+            color: #a8edea;
+        }
+
+        .login-right {
+            flex: 1;
+            padding: 50px 40px;
+        }
+
+        .login-form {
+            width: 100%;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .login-header h1 {
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .login-header p {
+            color: #666;
+            font-size: 15px;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #888;
+            font-size: 18px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px 15px 15px 50px;
+            border: 2px solid #e1e5ee;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #6a11cb;
+            box-shadow: 0 0 0 3px rgba(106, 17, 203, 0.1);
+        }
+
+        .input-group input:focus + i {
+            color: #6a11cb;
+        }
+
+        .input-group label {
+            position: absolute;
+            left: 50px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #888;
+            font-size: 16px;
+            transition: all 0.3s;
+            pointer-events: none;
+            background-color: white;
+            padding: 0 5px;
+        }
+
+        .input-group input:focus + i + label,
+        .input-group input:not(:placeholder-shown) + i + label {
+            top: 0;
+            font-size: 13px;
+            color: #6a11cb;
+        }
+
+        .remember-forgot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        .remember {
+            display: flex;
+            align-items: center;
+        }
+
+        .remember input {
+            margin-right: 8px;
+        }
+
+        .forgot-password {
+            color: #6a11cb;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .forgot-password:hover {
+            color: #2575fc;
+            text-decoration: underline;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 25px;
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(to right, #5a0db9, #1c68f0);
+            box-shadow: 0 5px 15px rgba(106, 17, 203, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .alternative-login {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .alternative-login p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .alternative-login p:before,
+        .alternative-login p:after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            width: 30%;
+            height: 1px;
+            background-color: #ddd;
+        }
+
+        .alternative-login p:before {
+            left: 0;
+        }
+
+        .alternative-login p:after {
+            right: 0;
+        }
+
+        .social-login {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .social-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .google {
+            background-color: #db4437;
+        }
+
+        .facebook {
+            background-color: #4267B2;
+        }
+
+        .twitter {
+            background-color: #1DA1F2;
+        }
+
+        .social-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .signup-link {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .signup-link a {
+            color: #6a11cb;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .signup-link a:hover {
+            text-decoration: underline;
+        }
+
+        .error-message {
+            color: #e74c3c;
+            font-size: 13px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .login-container {
+                flex-direction: column;
+                max-width: 450px;
+            }
+
+            .login-left {
+                padding: 30px 25px;
+            }
+
+            .login-right {
+                padding: 40px 25px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .login-left h2 {
+                font-size: 26px;
+            }
+
+            .login-header h1 {
+                font-size: 24px;
+            }
+
+            .remember-forgot {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #888;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            color: white;
+            font-size: 20px;
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+    </style>
+</head>
+<body>
+<div class="login-container">
+    <!-- 左侧信息区域 -->
+    <div class="login-left">
+        <div class="logo">
+            <div class="logo-icon">
+                <i class="fas fa-lock"></i>
+            </div>
+            <div class="logo-text">安全登录</div>
+        </div>
+
+        <h2>欢迎回来</h2>
+        <p>登录您的账户，获取个性化服务和专属内容。我们确保您的信息安全，提供最佳的用户体验。</p>
+
+        <div class="features">
+            <div class="feature-item">
+                <i class="fas fa-shield-alt"></i>
+                <span>端到端加密保护</span>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-bolt"></i>
+                <span>快速安全的登录体验</span>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-users"></i>
+                <span>与数百万用户一起</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 右侧登录表单区域 -->
+    <div class="login-right">
+        <div class="login-header">
+            <h1>用户登录</h1>
+            <p>请输入您的邮箱和密码以继续</p>
+        </div>
+
+        <form class="login-form" id="loginForm">
+            <div class="input-group">
+                <i class="fas fa-envelope"></i>
+                <input type="email" id="email" placeholder=" " required>
+                <label for="email">邮箱地址</label>
+                <div class="error-message" id="emailError">请输入有效的邮箱地址</div>
+            </div>
+
+            <div class="input-group">
+                <i class="fas fa-lock"></i>
+                <input type="password" id="password" placeholder=" " required>
+                <label for="password">密码</label>
+                <span class="password-toggle" id="passwordToggle">
+                        <i class="fas fa-eye"></i>
+                    </span>
+                <div class="error-message" id="passwordError">密码不能少于6个字符</div>
+            </div>
+
+            <div class="remember-forgot">
+                <div class="remember">
+                    <input type="checkbox" id="remember">
+                    <label for="remember">记住我</label>
+                </div>
+                <a href="#" class="forgot-password">忘记密码？</a>
+            </div>
+
+            <button type="submit" class="submit-btn">登录</button>
+
+            <div class="alternative-login">
+                <p>或使用以下方式登录</p>
+                <div class="social-login">
+                    <div class="social-btn google">
+                        <i class="fab fa-google"></i>
+                    </div>
+                    <div class="social-btn facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </div>
+                    <div class="social-btn twitter">
+                        <i class="fab fa-twitter"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="signup-link">
+                还没有账户？<a href="#">立即注册</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    // 显示/隐藏密码功能
+    const passwordToggle = document.getElementById('passwordToggle');
+    const passwordInput = document.getElementById('password');
+    const eyeIcon = passwordToggle.querySelector('i');
+
+    passwordToggle.addEventListener('click', function() {
+        const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+        passwordInput.setAttribute('type', type);
+        eyeIcon.classList.toggle('fa-eye');
+        eyeIcon.classList.toggle('fa-eye-slash');
+    });
+
+    // 表单验证
+    const loginForm = document.getElementById('loginForm');
+    const emailInput = document.getElementById('email');
+    const password = document.getElementById('password');
+    const emailError = document.getElementById('emailError');
+    const passwordError = document.getElementById('passwordError');
+
+    // 邮箱验证函数
+    function validateEmail(email) {
+        const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return re.test(email);
+    }
+
+    // 实时验证邮箱
+    emailInput.addEventListener('input', function() {
+        if (!validateEmail(emailInput.value) && emailInput.value.length > 0) {
+            emailError.style.display = 'block';
+            emailInput.style.borderColor = '#e74c3c';
+        } else {
+            emailError.style.display = 'none';
+            emailInput.style.borderColor = '#e1e5ee';
+        }
+    });
+
+    // 实时验证密码
+    password.addEventListener('input', function() {
+        if (password.value.length < 6 && password.value.length > 0) {
+            passwordError.style.display = 'block';
+            password.style.borderColor = '#e74c3c';
+        } else {
+            passwordError.style.display = 'none';
+            password.style.borderColor = '#e1e5ee';
+        }
+    });
+
+    // 表单提交处理
+    loginForm.addEventListener('submit', function(event) {
+        event.preventDefault();
+        let isValid = true;
+
+        // 验证邮箱
+        if (!validateEmail(emailInput.value)) {
+            emailError.style.display = 'block';
+            emailInput.style.borderColor = '#e74c3c';
+            isValid = false;
+        } else {
+            emailError.style.display = 'none';
+        }
+
+        // 验证密码
+        if (password.value.length < 6) {
+            passwordError.style.display = 'block';
+            password.style.borderColor = '#e74c3c';
+            isValid = false;
+        } else {
+            passwordError.style.display = 'none';
+        }
+
+        if (isValid) {
+            // 模拟登录请求
+            const submitBtn = document.querySelector('.submit-btn');
+            const originalText = submitBtn.textContent;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> 登录中...';
+            submitBtn.disabled = true;
+
+            // 模拟API请求延迟
+            setTimeout(() => {
+                // 这里应该是实际的登录请求
+                // 示例：发送数据到服务器
+                const loginData = {
+                    email: emailInput.value,
+                    password: password.value,
+                    remember: document.getElementById('remember').checked
+                };
+
+                console.log('登录数据:', loginData);
+
+                // 模拟成功响应
+                alert(`登录成功！欢迎 ${loginData.email}`);
+
+                // 恢复按钮状态
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+
+                // 在实际应用中，这里应该重定向到用户仪表板或其他页面
+                // window.location.href = '/dashboard';
+            }, 1500);
+        }
+    });
+
+    // 社交登录按钮事件
+    document.querySelectorAll('.social-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const platform = this.classList.contains('google') ? 'Google' :
+                           this.classList.contains('facebook') ? 'Facebook' : 'Twitter';
+            alert(`即将通过 ${platform} 登录`);
+        });
+    });
+
+    // 忘记密码链接
+    document.querySelector('.forgot-password').addEventListener('click', function(event) {
+        event.preventDefault();
+        const email = prompt('请输入您的邮箱以重置密码：');
+        if (email && validateEmail(email)) {
+            alert(`重置密码链接已发送到 ${email}，请查收邮件。`);
+        } else if (email) {
+            alert('请输入有效的邮箱地址');
+        }
+    });
+
+    // 注册链接
+    document.querySelector('.signup-link a').addEventListener('click', function(event) {
+        event.preventDefault();
+        alert('即将跳转到注册页面');
+        // 在实际应用中，这里应该重定向到注册页面
+        // window.location.href = '/signup';
+    });
+</script>
+</body>
+</html>

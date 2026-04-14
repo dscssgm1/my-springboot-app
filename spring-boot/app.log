@@ -1,0 +1,425 @@
+2026-04-10T03:34:45.528+08:00  INFO 72856 --- [main] com.dong.app.App                         : Starting App using Java 21.0.10 with PID 72856 (E:\JavaProject\my-springboot-app\spring-boot\target\classes started by Dawn in E:\JavaProject\my-springboot-app\spring-boot)
+2026-04-10T03:34:45.531+08:00  INFO 72856 --- [main] com.dong.app.App                         : No active profile set, falling back to 1 default profile: "default"
+2026-04-10T03:34:45.654+08:00  WARN 72856 --- [main] ConfigServletWebServerApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.BeanDefinitionStoreException: Failed to read candidate component class: file [E:\JavaProject\my-springboot-app\spring-boot\target\classes\com\dong\app\App$1.class]
+2026-04-10T03:34:45.690+08:00 ERROR 72856 --- [main] o.s.boot.SpringApplication               : Application run failed
+
+org.springframework.beans.factory.BeanDefinitionStoreException: Failed to read candidate component class: file [E:\JavaProject\my-springboot-app\spring-boot\target\classes\com\dong\app\App$1.class]
+	at org.springframework.context.annotation.ClassPathScanningCandidateComponentProvider.scanCandidateComponents(ClassPathScanningCandidateComponentProvider.java:462)
+	at org.springframework.context.annotation.ClassPathScanningCandidateComponentProvider.findCandidateComponents(ClassPathScanningCandidateComponentProvider.java:316)
+	at org.springframework.context.annotation.ClassPathBeanDefinitionScanner.doScan(ClassPathBeanDefinitionScanner.java:276)
+	at org.springframework.context.annotation.ComponentScanAnnotationParser.parse(ComponentScanAnnotationParser.java:128)
+	at org.springframework.context.annotation.ConfigurationClassParser.doProcessConfigurationClass(ConfigurationClassParser.java:290)
+	at org.springframework.context.annotation.ConfigurationClassParser.processConfigurationClass(ConfigurationClassParser.java:244)
+	at org.springframework.context.annotation.ConfigurationClassParser.parse(ConfigurationClassParser.java:197)
+	at org.springframework.context.annotation.ConfigurationClassParser.parse(ConfigurationClassParser.java:165)
+	at org.springframework.context.annotation.ConfigurationClassPostProcessor.processConfigBeanDefinitions(ConfigurationClassPostProcessor.java:397)
+	at org.springframework.context.annotation.ConfigurationClassPostProcessor.postProcessBeanDefinitionRegistry(ConfigurationClassPostProcessor.java:283)
+	at org.springframework.context.support.PostProcessorRegistrationDelegate.invokeBeanDefinitionRegistryPostProcessors(PostProcessorRegistrationDelegate.java:344)
+	at org.springframework.context.support.PostProcessorRegistrationDelegate.invokeBeanFactoryPostProcessors(PostProcessorRegistrationDelegate.java:115)
+	at org.springframework.context.support.AbstractApplicationContext.invokeBeanFactoryPostProcessors(AbstractApplicationContext.java:745)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:565)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:730)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:432)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:308)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1302)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1291)
+	at com.dong.app.App.main(App.java:25)
+Caused by: java.io.IOException: ASM ClassReader failed to parse class file - probably due to a new Java class file version that isn't supported yet: file [E:\JavaProject\my-springboot-app\spring-boot\target\classes\com\dong\app\App$1.class]
+	at org.springframework.core.type.classreading.SimpleMetadataReader.getClassReader(SimpleMetadataReader.java:59)
+	at org.springframework.core.type.classreading.SimpleMetadataReader.<init>(SimpleMetadataReader.java:48)
+	at org.springframework.core.type.classreading.SimpleMetadataReaderFactory.getMetadataReader(SimpleMetadataReaderFactory.java:103)
+	at org.springframework.core.type.classreading.CachingMetadataReaderFactory.getMetadataReader(CachingMetadataReaderFactory.java:122)
+	at org.springframework.context.annotation.ClassPathScanningCandidateComponentProvider.scanCandidateComponents(ClassPathScanningCandidateComponentProvider.java:434)
+	... 20 common frames omitted
+Caused by: java.lang.IllegalArgumentException: Unsupported class file major version 65
+	at org.springframework.asm.ClassReader.<init>(ClassReader.java:199)
+	at org.springframework.asm.ClassReader.<init>(ClassReader.java:180)
+	at org.springframework.asm.ClassReader.<init>(ClassReader.java:166)
+	at org.springframework.asm.ClassReader.<init>(ClassReader.java:287)
+	at org.springframework.core.type.classreading.SimpleMetadataReader.getClassReader(SimpleMetadataReader.java:56)
+	... 24 common frames omitted
+
+2026-04-10T03:38:06.098+08:00  INFO 77948 --- [main] com.dong.app.App                         : Starting App using Java 21.0.10 with PID 77948 (E:\JavaProject\my-springboot-app\spring-boot\target\classes started by Dawn in E:\JavaProject\my-springboot-app\spring-boot)
+2026-04-10T03:38:06.100+08:00  INFO 77948 --- [main] com.dong.app.App                         : No active profile set, falling back to 1 default profile: "default"
+2026-04-10T03:38:06.930+08:00  INFO 77948 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8080 (http)
+2026-04-10T03:38:06.941+08:00  INFO 77948 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-04-10T03:38:06.941+08:00  INFO 77948 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.1]
+2026-04-10T03:38:07.018+08:00  INFO 77948 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-04-10T03:38:07.019+08:00  INFO 77948 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 879 ms
+2026-04-10T03:38:07.269+08:00  WARN 77948 --- [main] ocalVariableTableParameterNameDiscoverer : Using deprecated '-debug' fallback for parameter name resolution. Compile the affected code with '-parameters' instead or avoid its introspection: io.pebbletemplates.boot.autoconfigure.PebbleServletWebConfiguration
+2026-04-10T03:38:07.278+08:00  WARN 77948 --- [main] ocalVariableTableParameterNameDiscoverer : Using deprecated '-debug' fallback for parameter name resolution. Compile the affected code with '-parameters' instead or avoid its introspection: io.pebbletemplates.boot.autoconfigure.PebbleAutoConfiguration
+2026-04-10T03:38:07.437+08:00  INFO 77948 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8080 (http) with context path ''
+2026-04-10T03:38:07.444+08:00  INFO 77948 --- [main] com.dong.app.App                         : Started App in 1.74 seconds (process running for 2.015)
+2026-04-10T04:48:05.642+08:00  INFO 99688 --- [main] com.dong.app.App                         : Starting App using Java 21.0.10 with PID 99688 (E:\JavaProject\my-springboot-app\spring-boot\target\classes started by Dawn in E:\JavaProject\my-springboot-app\spring-boot)
+2026-04-10T04:48:05.644+08:00  INFO 99688 --- [main] com.dong.app.App                         : No active profile set, falling back to 1 default profile: "default"
+2026-04-10T04:48:06.513+08:00  INFO 99688 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8080 (http)
+2026-04-10T04:48:06.519+08:00  INFO 99688 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-04-10T04:48:06.520+08:00  INFO 99688 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.1]
+2026-04-10T04:48:06.590+08:00  INFO 99688 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-04-10T04:48:06.591+08:00  INFO 99688 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 907 ms
+2026-04-10T04:48:06.851+08:00  WARN 99688 --- [main] ocalVariableTableParameterNameDiscoverer : Using deprecated '-debug' fallback for parameter name resolution. Compile the affected code with '-parameters' instead or avoid its introspection: io.pebbletemplates.boot.autoconfigure.PebbleServletWebConfiguration
+2026-04-10T04:48:06.863+08:00  WARN 99688 --- [main] ocalVariableTableParameterNameDiscoverer : Using deprecated '-debug' fallback for parameter name resolution. Compile the affected code with '-parameters' instead or avoid its introspection: io.pebbletemplates.boot.autoconfigure.PebbleAutoConfiguration
+2026-04-10T04:48:06.981+08:00  INFO 99688 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8080 (http) with context path ''
+2026-04-10T04:48:06.988+08:00  INFO 99688 --- [main] com.dong.app.App                         : Started App in 1.74 seconds (process running for 1.992)
+2026-04-10T04:48:27.447+08:00  INFO 99688 --- [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-04-10T04:48:27.448+08:00  INFO 99688 --- [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-04-10T04:48:27.449+08:00  INFO 99688 --- [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-04-10T04:48:27.485+08:00 ERROR 99688 --- [http-nio-8080-exec-1] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: io.pebbletemplates.pebble.error.LoaderException: Could not find template "templates/hello" (?:?)] with root cause
+
+io.pebbletemplates.pebble.error.LoaderException: Could not find template "templates/hello" (?:?)
+	at io.pebbletemplates.pebble.loader.ClasspathLoader.getReader(ClasspathLoader.java:60)
+	at io.pebbletemplates.pebble.loader.ClasspathLoader.getReader(ClasspathLoader.java:28)
+	at io.pebbletemplates.pebble.PebbleEngine.getPebbleTemplate(PebbleEngine.java:157)
+	at io.pebbletemplates.pebble.PebbleEngine.lambda$getTemplate$0(PebbleEngine.java:152)
+	at io.pebbletemplates.pebble.cache.template.NoOpTemplateCache.computeIfAbsent(NoOpTemplateCache.java:13)
+	at io.pebbletemplates.pebble.cache.template.NoOpTemplateCache.computeIfAbsent(NoOpTemplateCache.java:8)
+	at io.pebbletemplates.pebble.PebbleEngine.getTemplate(PebbleEngine.java:152)
+	at io.pebbletemplates.pebble.PebbleEngine.getTemplate(PebbleEngine.java:123)
+	at io.pebbletemplates.spring.servlet.PebbleView.evaluateTemplate(PebbleView.java:83)
+	at io.pebbletemplates.spring.servlet.PebbleView.renderMergedTemplateModel(PebbleView.java:59)
+	at org.springframework.web.servlet.view.AbstractTemplateView.renderMergedOutputModel(AbstractTemplateView.java:179)
+	at org.springframework.web.servlet.view.AbstractView.render(AbstractView.java:314)
+	at org.springframework.web.servlet.DispatcherServlet.render(DispatcherServlet.java:1414)
+	at org.springframework.web.servlet.DispatcherServlet.processDispatchResult(DispatcherServlet.java:1158)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1097)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:973)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1003)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:895)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:705)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:880)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:814)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:223)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:158)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:53)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:185)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:158)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:185)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:158)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:185)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:158)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:185)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:158)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:197)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:97)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:542)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:119)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:92)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:78)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:357)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:400)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:65)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:861)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1739)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:61)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+
+2026-04-10T04:48:27.505+08:00 ERROR 99688 --- [http-nio-8080-exec-1] s.e.ErrorMvcAutoConfiguration$StaticView : Cannot render error page for request [/] as the response has already been committed. As a result, the response may have the wrong status code.
+2026-04-10T04:49:14.254+08:00  INFO 101412 --- [main] com.dong.app.App                         : Starting App using Java 21.0.10 with PID 101412 (E:\JavaProject\my-springboot-app\spring-boot\target\classes started by Dawn in E:\JavaProject\my-springboot-app\spring-boot)
+2026-04-10T04:49:14.257+08:00  INFO 101412 --- [main] com.dong.app.App                         : No active profile set, falling back to 1 default profile: "default"
+2026-04-10T04:49:15.097+08:00  INFO 101412 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8080 (http)
+2026-04-10T04:49:15.107+08:00  INFO 101412 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-04-10T04:49:15.107+08:00  INFO 101412 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.1]
+2026-04-10T04:49:15.187+08:00  INFO 101412 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-04-10T04:49:15.189+08:00  INFO 101412 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 893 ms
+2026-04-10T04:49:15.458+08:00  WARN 101412 --- [main] ocalVariableTableParameterNameDiscoverer : Using deprecated '-debug' fallback for parameter name resolution. Compile the affected code with '-parameters' instead or avoid its introspection: io.pebbletemplates.boot.autoconfigure.PebbleServletWebConfiguration
+2026-04-10T04:49:15.471+08:00  WARN 101412 --- [main] ocalVariableTableParameterNameDiscoverer : Using deprecated '-debug' fallback for parameter name resolution. Compile the affected code with '-parameters' instead or avoid its introspection: io.pebbletemplates.boot.autoconfigure.PebbleAutoConfiguration
+2026-04-10T04:49:15.614+08:00  INFO 101412 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8080 (http) with context path ''
+2026-04-10T04:49:15.621+08:00  INFO 101412 --- [main] com.dong.app.App                         : Started App in 1.755 seconds (process running for 2.007)
+2026-04-10T04:49:21.775+08:00  INFO 101412 --- [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-04-10T04:49:21.776+08:00  INFO 101412 --- [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-04-10T04:49:21.777+08:00  INFO 101412 --- [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-04-10T04:49:21.818+08:00 ERROR 101412 --- [http-nio-8080-exec-1] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: io.pebbletemplates.pebble.error.LoaderException: Could not find template "templates/index" (?:?)] with root cause
+
+io.pebbletemplates.pebble.error.LoaderException: Could not find template "templates/index" (?:?)
+	at io.pebbletemplates.pebble.loader.ClasspathLoader.getReader(ClasspathLoader.java:60)
+	at io.pebbletemplates.pebble.loader.ClasspathLoader.getReader(ClasspathLoader.java:28)
+	at io.pebbletemplates.pebble.PebbleEngine.getPebbleTemplate(PebbleEngine.java:157)
+	at io.pebbletemplates.pebble.PebbleEngine.lambda$getTemplate$0(PebbleEngine.java:152)
+	at io.pebbletemplates.pebble.cache.template.NoOpTemplateCache.computeIfAbsent(NoOpTemplateCache.java:13)
+	at io.pebbletemplates.pebble.cache.template.NoOpTemplateCache.computeIfAbsent(NoOpTemplateCache.java:8)
+	at io.pebbletemplates.pebble.PebbleEngine.getTemplate(PebbleEngine.java:152)
+	at io.pebbletemplates.pebble.PebbleEngine.getTemplate(PebbleEngine.java:123)
+	at io.pebbletemplates.spring.servlet.PebbleView.evaluateTemplate(PebbleView.java:83)
+	at io.pebbletemplates.spring.servlet.PebbleView.renderMergedTemplateModel(PebbleView.java:59)
+	at org.springframework.web.servlet.view.AbstractTemplateView.renderMergedOutputModel(AbstractTemplateView.java:179)
+	at org.springframework.web.servlet.view.AbstractView.render(AbstractView.java:314)
+	at org.springframework.web.servlet.DispatcherServlet.render(DispatcherServlet.java:1414)
+	at org.springframework.web.servlet.DispatcherServlet.processDispatchResult(DispatcherServlet.java:1158)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1097)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:973)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1003)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:895)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:705)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:880)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:814)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:223)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:158)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:53)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:185)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:158)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:185)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:158)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:185)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:158)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:185)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:158)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:197)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:97)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:542)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:119)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:92)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:78)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:357)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:400)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:65)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:861)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1739)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:61)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+
+2026-04-10T04:49:21.836+08:00 ERROR 101412 --- [http-nio-8080-exec-1] s.e.ErrorMvcAutoConfiguration$StaticView : Cannot render error page for request [/] as the response has already been committed. As a result, the response may have the wrong status code.
+2026-04-10T04:50:11.480+08:00  INFO 102912 --- [main] com.dong.app.App                         : Starting App using Java 21.0.10 with PID 102912 (E:\JavaProject\my-springboot-app\spring-boot\target\classes started by Dawn in E:\JavaProject\my-springboot-app\spring-boot)
+2026-04-10T04:50:11.484+08:00  INFO 102912 --- [main] com.dong.app.App                         : No active profile set, falling back to 1 default profile: "default"
+2026-04-10T04:50:12.322+08:00  INFO 102912 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8080 (http)
+2026-04-10T04:50:12.329+08:00  INFO 102912 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-04-10T04:50:12.329+08:00  INFO 102912 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.1]
+2026-04-10T04:50:12.394+08:00  INFO 102912 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-04-10T04:50:12.395+08:00  INFO 102912 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 871 ms
+2026-04-10T04:50:12.641+08:00  WARN 102912 --- [main] ocalVariableTableParameterNameDiscoverer : Using deprecated '-debug' fallback for parameter name resolution. Compile the affected code with '-parameters' instead or avoid its introspection: io.pebbletemplates.boot.autoconfigure.PebbleServletWebConfiguration
+2026-04-10T04:50:12.653+08:00  WARN 102912 --- [main] ocalVariableTableParameterNameDiscoverer : Using deprecated '-debug' fallback for parameter name resolution. Compile the affected code with '-parameters' instead or avoid its introspection: io.pebbletemplates.boot.autoconfigure.PebbleAutoConfiguration
+2026-04-10T04:50:12.793+08:00  INFO 102912 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8080 (http) with context path ''
+2026-04-10T04:50:12.799+08:00  INFO 102912 --- [main] com.dong.app.App                         : Started App in 1.726 seconds (process running for 1.989)
+2026-04-10T04:50:14.232+08:00  INFO 102912 --- [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-04-10T04:50:14.232+08:00  INFO 102912 --- [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-04-10T04:50:14.233+08:00  INFO 102912 --- [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-04-14T14:38:19.844+08:00  INFO 76816 --- [main] com.dong.app.App                         : Starting App using Java 21.0.10 with PID 76816 (E:\JavaProject\my-springboot-app\spring-boot\target\classes started by Dawn in E:\JavaProject\my-springboot-app\spring-boot)
+2026-04-14T14:38:19.848+08:00  INFO 76816 --- [main] com.dong.app.App                         : No active profile set, falling back to 1 default profile: "default"
+2026-04-14T14:38:20.875+08:00  INFO 76816 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8080 (http)
+2026-04-14T14:38:20.886+08:00  INFO 76816 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-04-14T14:38:20.886+08:00  INFO 76816 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.1]
+2026-04-14T14:38:20.973+08:00  INFO 76816 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-04-14T14:38:20.975+08:00  INFO 76816 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1083 ms
+2026-04-14T14:38:21.298+08:00  WARN 76816 --- [main] ocalVariableTableParameterNameDiscoverer : Using deprecated '-debug' fallback for parameter name resolution. Compile the affected code with '-parameters' instead or avoid its introspection: io.pebbletemplates.boot.autoconfigure.PebbleServletWebConfiguration
+2026-04-14T14:38:21.308+08:00  WARN 76816 --- [main] ocalVariableTableParameterNameDiscoverer : Using deprecated '-debug' fallback for parameter name resolution. Compile the affected code with '-parameters' instead or avoid its introspection: io.pebbletemplates.boot.autoconfigure.PebbleAutoConfiguration
+2026-04-14T14:38:21.456+08:00  INFO 76816 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8080 (http) with context path ''
+2026-04-14T14:38:21.464+08:00  INFO 76816 --- [main] com.dong.app.App                         : Started App in 2.109 seconds (process running for 2.591)
+2026-04-14T14:38:51.867+08:00  INFO 76816 --- [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-04-14T14:38:51.867+08:00  INFO 76816 --- [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-04-14T14:38:51.869+08:00  INFO 76816 --- [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-04-14T14:53:13.939+08:00  INFO 75308 --- [main] com.dong.app.App                         : Starting App using Java 21.0.10 with PID 75308 (E:\JavaProject\my-springboot-app\spring-boot\target\classes started by Dawn in E:\JavaProject\my-springboot-app\spring-boot)
+2026-04-14T14:53:13.942+08:00  INFO 75308 --- [main] com.dong.app.App                         : No active profile set, falling back to 1 default profile: "default"
+2026-04-14T14:53:14.822+08:00  INFO 75308 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8080 (http)
+2026-04-14T14:53:14.831+08:00  INFO 75308 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-04-14T14:53:14.831+08:00  INFO 75308 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.1]
+2026-04-14T14:53:14.901+08:00  INFO 75308 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-04-14T14:53:14.902+08:00  INFO 75308 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 920 ms
+2026-04-14T14:53:15.192+08:00  WARN 75308 --- [main] ocalVariableTableParameterNameDiscoverer : Using deprecated '-debug' fallback for parameter name resolution. Compile the affected code with '-parameters' instead or avoid its introspection: io.pebbletemplates.boot.autoconfigure.PebbleServletWebConfiguration
+2026-04-14T14:53:15.202+08:00  WARN 75308 --- [main] ocalVariableTableParameterNameDiscoverer : Using deprecated '-debug' fallback for parameter name resolution. Compile the affected code with '-parameters' instead or avoid its introspection: io.pebbletemplates.boot.autoconfigure.PebbleAutoConfiguration
+2026-04-14T14:53:15.349+08:00  INFO 75308 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8080 (http) with context path ''
+2026-04-14T14:53:15.357+08:00  INFO 75308 --- [main] com.dong.app.App                         : Started App in 1.822 seconds (process running for 2.086)
+2026-04-14T14:53:24.053+08:00  INFO 75308 --- [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-04-14T14:53:24.053+08:00  INFO 75308 --- [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-04-14T14:53:24.054+08:00  INFO 75308 --- [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-04-14T14:56:54.010+08:00  INFO 83004 --- [main] com.dong.app.App                         : Starting App using Java 21.0.10 with PID 83004 (E:\JavaProject\my-springboot-app\spring-boot\target\classes started by Dawn in E:\JavaProject\my-springboot-app\spring-boot)
+2026-04-14T14:56:54.014+08:00  INFO 83004 --- [main] com.dong.app.App                         : No active profile set, falling back to 1 default profile: "default"
+2026-04-14T14:56:54.915+08:00  INFO 83004 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8080 (http)
+2026-04-14T14:56:54.925+08:00  INFO 83004 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-04-14T14:56:54.926+08:00  INFO 83004 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.1]
+2026-04-14T14:56:55.009+08:00  INFO 83004 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-04-14T14:56:55.010+08:00  INFO 83004 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 956 ms
+2026-04-14T14:56:55.350+08:00  WARN 83004 --- [main] ocalVariableTableParameterNameDiscoverer : Using deprecated '-debug' fallback for parameter name resolution. Compile the affected code with '-parameters' instead or avoid its introspection: io.pebbletemplates.boot.autoconfigure.PebbleServletWebConfiguration
+2026-04-14T14:56:55.362+08:00  WARN 83004 --- [main] ocalVariableTableParameterNameDiscoverer : Using deprecated '-debug' fallback for parameter name resolution. Compile the affected code with '-parameters' instead or avoid its introspection: io.pebbletemplates.boot.autoconfigure.PebbleAutoConfiguration
+2026-04-14T14:56:55.505+08:00  INFO 83004 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8080 (http) with context path ''
+2026-04-14T14:56:55.513+08:00  INFO 83004 --- [main] com.dong.app.App                         : Started App in 1.912 seconds (process running for 2.194)
+2026-04-14T14:57:02.933+08:00  INFO 83004 --- [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-04-14T14:57:02.933+08:00  INFO 83004 --- [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-04-14T14:57:02.935+08:00  INFO 83004 --- [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+2026-04-14T15:01:52.712+08:00  INFO 79948 --- [main] com.dong.app.App                         : Starting App using Java 21.0.10 with PID 79948 (E:\JavaProject\my-springboot-app\spring-boot\target\classes started by Dawn in E:\JavaProject\my-springboot-app\spring-boot)
+2026-04-14T15:01:52.715+08:00  INFO 79948 --- [main] com.dong.app.App                         : No active profile set, falling back to 1 default profile: "default"
+2026-04-14T15:01:53.580+08:00  INFO 79948 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8080 (http)
+2026-04-14T15:01:53.590+08:00  INFO 79948 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-04-14T15:01:53.591+08:00  INFO 79948 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.1]
+2026-04-14T15:01:53.665+08:00  INFO 79948 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-04-14T15:01:53.667+08:00  INFO 79948 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 913 ms
+2026-04-14T15:01:53.960+08:00  WARN 79948 --- [main] ocalVariableTableParameterNameDiscoverer : Using deprecated '-debug' fallback for parameter name resolution. Compile the affected code with '-parameters' instead or avoid its introspection: io.pebbletemplates.boot.autoconfigure.PebbleServletWebConfiguration
+2026-04-14T15:01:53.971+08:00  WARN 79948 --- [main] ocalVariableTableParameterNameDiscoverer : Using deprecated '-debug' fallback for parameter name resolution. Compile the affected code with '-parameters' instead or avoid its introspection: io.pebbletemplates.boot.autoconfigure.PebbleAutoConfiguration
+2026-04-14T15:01:54.103+08:00  INFO 79948 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8080 (http) with context path ''
+2026-04-14T15:01:54.112+08:00  INFO 79948 --- [main] com.dong.app.App                         : Started App in 1.827 seconds (process running for 2.116)
+2026-04-14T15:02:04.812+08:00  INFO 79948 --- [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-04-14T15:02:04.812+08:00  INFO 79948 --- [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-04-14T15:02:04.813+08:00  INFO 79948 --- [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-04-14T15:02:06.374+08:00  INFO 79948 --- [http-nio-8080-exec-2] o.apache.coyote.http11.Http11Processor   : Error parsing HTTP request header
+ Note: further occurrences of HTTP request parsing errors will be logged at DEBUG level.
+
+java.lang.IllegalArgumentException: Invalid character found in method name [0x160x030x010x060xf20x010x000x060xee0x030x030x9bY0x80]0xe50x86c0x0b0xe80xf00x0f0xac0xbd0xee0xd90xd9q0x1d0xce*O0x0f.0x910x8f0xc2#0x9a,0xf6]0xfe ]. HTTP method names must be tokens
+	at org.apache.coyote.http11.Http11InputBuffer.parseRequestLine(Http11InputBuffer.java:419)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:272)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:65)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:861)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1739)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:61)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+
+2026-04-14T15:02:06.374+08:00  INFO 79948 --- [http-nio-8080-exec-3] o.apache.coyote.http11.Http11Processor   : Error parsing HTTP request header
+ Note: further occurrences of HTTP request parsing errors will be logged at DEBUG level.
+
+java.lang.IllegalArgumentException: Invalid character found in method name [0x160x030x010x060xf20x010x000x060xee0x030x030x890xb0RM0x8a80x8b0xd2\z0xd70xc10x9bj:0xe40xc7_0xf60xc40x840x910x7f80xa2K0x9b70xa2[0xfcQ ]. HTTP method names must be tokens
+	at org.apache.coyote.http11.Http11InputBuffer.parseRequestLine(Http11InputBuffer.java:419)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:272)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:65)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:861)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1739)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:61)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+
+2026-04-14T15:02:59.794+08:00  INFO 68180 --- [main] com.dong.app.App                         : Starting App using Java 21.0.10 with PID 68180 (E:\JavaProject\my-springboot-app\spring-boot\target\classes started by Dawn in E:\JavaProject\my-springboot-app\spring-boot)
+2026-04-14T15:02:59.797+08:00  INFO 68180 --- [main] com.dong.app.App                         : No active profile set, falling back to 1 default profile: "default"
+2026-04-14T15:03:00.648+08:00  INFO 68180 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8080 (http)
+2026-04-14T15:03:00.659+08:00  INFO 68180 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-04-14T15:03:00.659+08:00  INFO 68180 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.1]
+2026-04-14T15:03:00.733+08:00  INFO 68180 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-04-14T15:03:00.735+08:00  INFO 68180 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 898 ms
+2026-04-14T15:03:01.045+08:00  WARN 68180 --- [main] ocalVariableTableParameterNameDiscoverer : Using deprecated '-debug' fallback for parameter name resolution. Compile the affected code with '-parameters' instead or avoid its introspection: io.pebbletemplates.boot.autoconfigure.PebbleServletWebConfiguration
+2026-04-14T15:03:01.057+08:00  WARN 68180 --- [main] ocalVariableTableParameterNameDiscoverer : Using deprecated '-debug' fallback for parameter name resolution. Compile the affected code with '-parameters' instead or avoid its introspection: io.pebbletemplates.boot.autoconfigure.PebbleAutoConfiguration
+2026-04-14T15:03:01.205+08:00  INFO 68180 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8080 (http) with context path ''
+2026-04-14T15:03:01.212+08:00  INFO 68180 --- [main] com.dong.app.App                         : Started App in 1.817 seconds (process running for 2.068)
+2026-04-14T15:03:03.094+08:00  INFO 68180 --- [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-04-14T15:03:03.094+08:00  INFO 68180 --- [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-04-14T15:03:03.095+08:00  INFO 68180 --- [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-04-14T15:07:15.194+08:00  INFO 69452 --- [main] com.dong.app.App                         : Starting App using Java 21.0.10 with PID 69452 (E:\JavaProject\my-springboot-app\spring-boot\target\classes started by Dawn in E:\JavaProject\my-springboot-app\spring-boot)
+2026-04-14T15:07:15.196+08:00  INFO 69452 --- [main] com.dong.app.App                         : No active profile set, falling back to 1 default profile: "default"
+2026-04-14T15:07:16.052+08:00  INFO 69452 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8080 (http)
+2026-04-14T15:07:16.066+08:00  INFO 69452 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-04-14T15:07:16.066+08:00  INFO 69452 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.1]
+2026-04-14T15:07:16.139+08:00  INFO 69452 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-04-14T15:07:16.140+08:00  INFO 69452 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 904 ms
+2026-04-14T15:07:16.419+08:00  WARN 69452 --- [main] ocalVariableTableParameterNameDiscoverer : Using deprecated '-debug' fallback for parameter name resolution. Compile the affected code with '-parameters' instead or avoid its introspection: io.pebbletemplates.boot.autoconfigure.PebbleServletWebConfiguration
+2026-04-14T15:07:16.429+08:00  WARN 69452 --- [main] ocalVariableTableParameterNameDiscoverer : Using deprecated '-debug' fallback for parameter name resolution. Compile the affected code with '-parameters' instead or avoid its introspection: io.pebbletemplates.boot.autoconfigure.PebbleAutoConfiguration
+2026-04-14T15:07:16.582+08:00  INFO 69452 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8080 (http) with context path ''
+2026-04-14T15:07:16.589+08:00  INFO 69452 --- [main] com.dong.app.App                         : Started App in 1.81 seconds (process running for 2.082)
+2026-04-14T15:07:19.851+08:00  INFO 69452 --- [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-04-14T15:07:19.851+08:00  INFO 69452 --- [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-04-14T15:07:19.852+08:00  INFO 69452 --- [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-04-14T15:07:37.788+08:00  INFO 82336 --- [main] com.dong.app.App                         : Starting App using Java 21.0.10 with PID 82336 (E:\JavaProject\my-springboot-app\spring-boot\target\classes started by Dawn in E:\JavaProject\my-springboot-app\spring-boot)
+2026-04-14T15:07:37.790+08:00  INFO 82336 --- [main] com.dong.app.App                         : No active profile set, falling back to 1 default profile: "default"
+2026-04-14T15:07:38.663+08:00  INFO 82336 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8080 (http)
+2026-04-14T15:07:38.674+08:00  INFO 82336 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-04-14T15:07:38.674+08:00  INFO 82336 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.1]
+2026-04-14T15:07:38.755+08:00  INFO 82336 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-04-14T15:07:38.756+08:00  INFO 82336 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 925 ms
+2026-04-14T15:07:39.018+08:00  WARN 82336 --- [main] ocalVariableTableParameterNameDiscoverer : Using deprecated '-debug' fallback for parameter name resolution. Compile the affected code with '-parameters' instead or avoid its introspection: io.pebbletemplates.boot.autoconfigure.PebbleServletWebConfiguration
+2026-04-14T15:07:39.027+08:00  WARN 82336 --- [main] ocalVariableTableParameterNameDiscoverer : Using deprecated '-debug' fallback for parameter name resolution. Compile the affected code with '-parameters' instead or avoid its introspection: io.pebbletemplates.boot.autoconfigure.PebbleAutoConfiguration
+2026-04-14T15:07:39.156+08:00  INFO 82336 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8080 (http) with context path ''
+2026-04-14T15:07:39.163+08:00  INFO 82336 --- [main] com.dong.app.App                         : Started App in 1.796 seconds (process running for 2.074)
+2026-04-14T15:07:42.627+08:00  INFO 82336 --- [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-04-14T15:07:42.627+08:00  INFO 82336 --- [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-04-14T15:07:42.628+08:00  INFO 82336 --- [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-04-14T15:08:22.563+08:00  INFO 86372 --- [main] com.dong.app.App                         : Starting App using Java 21.0.10 with PID 86372 (E:\JavaProject\my-springboot-app\spring-boot\target\classes started by Dawn in E:\JavaProject\my-springboot-app\spring-boot)
+2026-04-14T15:08:22.566+08:00  INFO 86372 --- [main] com.dong.app.App                         : No active profile set, falling back to 1 default profile: "default"
+2026-04-14T15:08:23.415+08:00  INFO 86372 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8080 (http)
+2026-04-14T15:08:23.422+08:00  INFO 86372 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-04-14T15:08:23.422+08:00  INFO 86372 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.1]
+2026-04-14T15:08:23.491+08:00  INFO 86372 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-04-14T15:08:23.492+08:00  INFO 86372 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 886 ms
+2026-04-14T15:08:23.772+08:00  WARN 86372 --- [main] ocalVariableTableParameterNameDiscoverer : Using deprecated '-debug' fallback for parameter name resolution. Compile the affected code with '-parameters' instead or avoid its introspection: io.pebbletemplates.boot.autoconfigure.PebbleServletWebConfiguration
+2026-04-14T15:08:23.783+08:00  WARN 86372 --- [main] ocalVariableTableParameterNameDiscoverer : Using deprecated '-debug' fallback for parameter name resolution. Compile the affected code with '-parameters' instead or avoid its introspection: io.pebbletemplates.boot.autoconfigure.PebbleAutoConfiguration
+2026-04-14T15:08:23.951+08:00  INFO 86372 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8080 (http) with context path ''
+2026-04-14T15:08:23.958+08:00  INFO 86372 --- [main] com.dong.app.App                         : Started App in 1.786 seconds (process running for 2.071)
+2026-04-14T15:08:27.025+08:00  INFO 86372 --- [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-04-14T15:08:27.026+08:00  INFO 86372 --- [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-04-14T15:08:27.027+08:00  INFO 86372 --- [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+2026-04-14T15:08:53.083+08:00  INFO 86788 --- [main] com.dong.app.App                         : Starting App using Java 21.0.10 with PID 86788 (E:\JavaProject\my-springboot-app\spring-boot\target\classes started by Dawn in E:\JavaProject\my-springboot-app\spring-boot)
+2026-04-14T15:08:53.086+08:00  INFO 86788 --- [main] com.dong.app.App                         : No active profile set, falling back to 1 default profile: "default"
+2026-04-14T15:08:53.888+08:00  INFO 86788 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8080 (http)
+2026-04-14T15:08:53.898+08:00  INFO 86788 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-04-14T15:08:53.898+08:00  INFO 86788 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.1]
+2026-04-14T15:08:53.992+08:00  INFO 86788 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-04-14T15:08:53.994+08:00  INFO 86788 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 868 ms
+2026-04-14T15:08:54.280+08:00  WARN 86788 --- [main] ocalVariableTableParameterNameDiscoverer : Using deprecated '-debug' fallback for parameter name resolution. Compile the affected code with '-parameters' instead or avoid its introspection: io.pebbletemplates.boot.autoconfigure.PebbleServletWebConfiguration
+2026-04-14T15:08:54.290+08:00  WARN 86788 --- [main] ocalVariableTableParameterNameDiscoverer : Using deprecated '-debug' fallback for parameter name resolution. Compile the affected code with '-parameters' instead or avoid its introspection: io.pebbletemplates.boot.autoconfigure.PebbleAutoConfiguration
+2026-04-14T15:08:54.423+08:00  INFO 86788 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8080 (http) with context path ''
+2026-04-14T15:08:54.430+08:00  INFO 86788 --- [main] com.dong.app.App                         : Started App in 1.744 seconds (process running for 2.007)
+2026-04-14T15:09:05.112+08:00  INFO 86788 --- [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-04-14T15:09:05.113+08:00  INFO 86788 --- [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-04-14T15:09:05.114+08:00  INFO 86788 --- [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-04-14T15:09:27.104+08:00  INFO 75740 --- [main] com.dong.app.App                         : Starting App using Java 21.0.10 with PID 75740 (E:\JavaProject\my-springboot-app\spring-boot\target\classes started by Dawn in E:\JavaProject\my-springboot-app\spring-boot)
+2026-04-14T15:09:27.108+08:00  INFO 75740 --- [main] com.dong.app.App                         : No active profile set, falling back to 1 default profile: "default"
+2026-04-14T15:09:27.957+08:00  INFO 75740 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8080 (http)
+2026-04-14T15:09:27.965+08:00  INFO 75740 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-04-14T15:09:27.965+08:00  INFO 75740 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.1]
+2026-04-14T15:09:28.032+08:00  INFO 75740 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-04-14T15:09:28.034+08:00  INFO 75740 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 887 ms
+2026-04-14T15:09:28.294+08:00  WARN 75740 --- [main] ocalVariableTableParameterNameDiscoverer : Using deprecated '-debug' fallback for parameter name resolution. Compile the affected code with '-parameters' instead or avoid its introspection: io.pebbletemplates.boot.autoconfigure.PebbleServletWebConfiguration
+2026-04-14T15:09:28.305+08:00  WARN 75740 --- [main] ocalVariableTableParameterNameDiscoverer : Using deprecated '-debug' fallback for parameter name resolution. Compile the affected code with '-parameters' instead or avoid its introspection: io.pebbletemplates.boot.autoconfigure.PebbleAutoConfiguration
+2026-04-14T15:09:28.451+08:00  INFO 75740 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8080 (http) with context path ''
+2026-04-14T15:09:28.458+08:00  INFO 75740 --- [main] com.dong.app.App                         : Started App in 1.751 seconds (process running for 2.024)
+2026-04-14T15:09:30.313+08:00  INFO 75740 --- [http-nio-8080-exec-2] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-04-14T15:09:30.314+08:00  INFO 75740 --- [http-nio-8080-exec-2] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-04-14T15:09:30.314+08:00  INFO 75740 --- [http-nio-8080-exec-2] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+2026-04-14T15:10:50.001+08:00  INFO 86052 --- [main] com.dong.app.App                         : Starting App using Java 21.0.10 with PID 86052 (E:\JavaProject\my-springboot-app\spring-boot\target\classes started by Dawn in E:\JavaProject\my-springboot-app\spring-boot)
+2026-04-14T15:10:50.004+08:00  INFO 86052 --- [main] com.dong.app.App                         : No active profile set, falling back to 1 default profile: "default"
+2026-04-14T15:10:50.890+08:00  INFO 86052 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8080 (http)
+2026-04-14T15:10:50.899+08:00  INFO 86052 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-04-14T15:10:50.900+08:00  INFO 86052 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.1]
+2026-04-14T15:10:50.971+08:00  INFO 86052 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-04-14T15:10:50.972+08:00  INFO 86052 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 929 ms
+2026-04-14T15:10:51.259+08:00  WARN 86052 --- [main] ocalVariableTableParameterNameDiscoverer : Using deprecated '-debug' fallback for parameter name resolution. Compile the affected code with '-parameters' instead or avoid its introspection: io.pebbletemplates.boot.autoconfigure.PebbleServletWebConfiguration
+2026-04-14T15:10:51.272+08:00  WARN 86052 --- [main] ocalVariableTableParameterNameDiscoverer : Using deprecated '-debug' fallback for parameter name resolution. Compile the affected code with '-parameters' instead or avoid its introspection: io.pebbletemplates.boot.autoconfigure.PebbleAutoConfiguration
+2026-04-14T15:10:51.430+08:00  INFO 86052 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8080 (http) with context path ''
+2026-04-14T15:10:51.437+08:00  INFO 86052 --- [main] com.dong.app.App                         : Started App in 1.821 seconds (process running for 2.083)
+2026-04-14T15:10:56.984+08:00  INFO 86052 --- [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-04-14T15:10:56.984+08:00  INFO 86052 --- [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-04-14T15:10:56.985+08:00  INFO 86052 --- [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-04-14T15:11:11.982+08:00  INFO 86060 --- [main] com.dong.app.App                         : Starting App using Java 21.0.10 with PID 86060 (E:\JavaProject\my-springboot-app\spring-boot\target\classes started by Dawn in E:\JavaProject\my-springboot-app\spring-boot)
+2026-04-14T15:11:11.984+08:00  INFO 86060 --- [main] com.dong.app.App                         : No active profile set, falling back to 1 default profile: "default"
+2026-04-14T15:11:12.835+08:00  INFO 86060 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8080 (http)
+2026-04-14T15:11:12.845+08:00  INFO 86060 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-04-14T15:11:12.845+08:00  INFO 86060 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.1]
+2026-04-14T15:11:12.921+08:00  INFO 86060 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-04-14T15:11:12.923+08:00  INFO 86060 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 899 ms
+2026-04-14T15:11:13.205+08:00  WARN 86060 --- [main] ocalVariableTableParameterNameDiscoverer : Using deprecated '-debug' fallback for parameter name resolution. Compile the affected code with '-parameters' instead or avoid its introspection: io.pebbletemplates.boot.autoconfigure.PebbleServletWebConfiguration
+2026-04-14T15:11:13.215+08:00  WARN 86060 --- [main] ocalVariableTableParameterNameDiscoverer : Using deprecated '-debug' fallback for parameter name resolution. Compile the affected code with '-parameters' instead or avoid its introspection: io.pebbletemplates.boot.autoconfigure.PebbleAutoConfiguration
+2026-04-14T15:11:13.375+08:00  INFO 86060 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8080 (http) with context path ''
+2026-04-14T15:11:13.384+08:00  INFO 86060 --- [main] com.dong.app.App                         : Started App in 1.796 seconds (process running for 2.068)
+2026-04-14T15:11:18.282+08:00  INFO 86060 --- [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-04-14T15:11:18.282+08:00  INFO 86060 --- [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-04-14T15:11:18.284+08:00  INFO 86060 --- [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+2026-04-14T15:11:32.594+08:00  INFO 78872 --- [main] com.dong.app.App                         : Starting App using Java 21.0.10 with PID 78872 (E:\JavaProject\my-springboot-app\spring-boot\target\classes started by Dawn in E:\JavaProject\my-springboot-app\spring-boot)
+2026-04-14T15:11:32.598+08:00  INFO 78872 --- [main] com.dong.app.App                         : No active profile set, falling back to 1 default profile: "default"
+2026-04-14T15:11:33.539+08:00  INFO 78872 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8080 (http)
+2026-04-14T15:11:33.549+08:00  INFO 78872 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-04-14T15:11:33.549+08:00  INFO 78872 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.1]
+2026-04-14T15:11:33.623+08:00  INFO 78872 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-04-14T15:11:33.624+08:00  INFO 78872 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 987 ms
+2026-04-14T15:11:33.878+08:00  WARN 78872 --- [main] ocalVariableTableParameterNameDiscoverer : Using deprecated '-debug' fallback for parameter name resolution. Compile the affected code with '-parameters' instead or avoid its introspection: io.pebbletemplates.boot.autoconfigure.PebbleServletWebConfiguration
+2026-04-14T15:11:33.889+08:00  WARN 78872 --- [main] ocalVariableTableParameterNameDiscoverer : Using deprecated '-debug' fallback for parameter name resolution. Compile the affected code with '-parameters' instead or avoid its introspection: io.pebbletemplates.boot.autoconfigure.PebbleAutoConfiguration
+2026-04-14T15:11:34.033+08:00  INFO 78872 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8080 (http) with context path ''
+2026-04-14T15:11:34.039+08:00  INFO 78872 --- [main] com.dong.app.App                         : Started App in 1.857 seconds (process running for 2.126)
+2026-04-14T15:11:38.394+08:00  INFO 78872 --- [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-04-14T15:11:38.394+08:00  INFO 78872 --- [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-04-14T15:11:38.395+08:00  INFO 78872 --- [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms

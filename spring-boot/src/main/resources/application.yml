@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: ${APP_NAME:unnamed}
+  datasource:
+    url: jdbc:mysql://localhost:3306/my_spring_app?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: app
+    password: Dd18809775595
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      auto-commit: false
+      connection-timeout: 3000
+      validation-timeout: 3000
+      max-lifetime: 60000
+      maximum-pool-size: 20
+      minimum-idle: 1
+
+pebble:
+  # 默认为".peb"，改为"":
+  suffix:
+  # 开发阶段禁用模板缓存:
+  cache: false
