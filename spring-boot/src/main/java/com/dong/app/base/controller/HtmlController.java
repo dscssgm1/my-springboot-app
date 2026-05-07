@@ -16,4 +16,9 @@ public class HtmlController {
     public ModelAndView login(){
         return new ModelAndView("login.html");
     }
+
+    @GetMapping("/signup")
+    public ModelAndView signup(){
+        return new ModelAndView("signup.html");
+    }
 }

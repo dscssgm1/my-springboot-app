@@ -3,6 +3,7 @@ package com.dong.app.base.repository;
 import com.dong.app.base.datatemplates.User;
 import com.dong.app.base.businessexception.BusinessException;
 import com.dong.app.base.businessexception.ErrorCode;
+import org.mybatis.spring.SqlSessionTemplate;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.jdbc.core.JdbcTemplate;

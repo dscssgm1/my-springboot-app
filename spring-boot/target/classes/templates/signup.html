@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用户注册</title>
+    <script src="/js/CookieManager.js"></script>
+</head>
+<body>
+<div class="login-container">
+    <div class="login-header">
+        <h1>用户注册</h1>
+        <p>请输入您的邮箱和密码以继续</p>
+    </div>
+
+    <div id="message" class="message"></div>
+
+    <form id="signupForm">
+        <div class="form-group">
+            <label for="email" class="form-label">邮箱地址</label>
+            <input type="email" id="email" class="input-field" placeholder="请输入邮箱地址" required>
+        </div>
+
+        <div class="form-group">
+            <label for="name" class="form-label">用户名</label>
+            <input type="text" id="name" class="input-field" placeholder="请输入用户名" required>
+        </div>
+
+        <div class="password-wrapper">
+            <label for="password" class="form-label">密码</label>
+            <input type="password" id="password" class="input-field" placeholder="请输入密码" required>
+            <button type="button" class="toggle-password" id="togglePassword">
+                <i class="far fa-eye"></i>
+            </button>
+        </div>
+
+        <div class="password-wrapper">
+            <label for="check_password" class="form-label">再次输入密码</label>
+            <input type="password" id="check_password" class="input-field" placeholder="请再次输入密码" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="signupBtn">
+            <i class="fas fa-sign-in-alt"></i> 注册
+        </button>
+    </form>
+
+    <div class="divider">
+        <span class="divider-text">或</span>
+    </div>
+
+    <button class="btn btn-secondary" id="loginBtn">
+        <i class="fas fa-user-plus"></i> 已有账号直接登录？
+    </button>
+
+    <div class="footer-links">
+        <span>© 2023 登录系统</span>
+        <span>v1.0.0</span>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const signupForm = document.getElementById('signupForm');
+        const emailInput = document.getElementById('email');
+        const nameInput = document.getElementById('name');
+        const passwordInput = document.getElementById('password');
+        const checkpasswordInput = document.getElementById('check_password')
+        const signupBtn = document.getElementById('signupBtn');
+        const loginBtn = document.getElementById('loginBtn');
+        const togglePassword = document.getElementById('togglePassword');
+        const messageEl = document.getElementById('message');
+
+        // 切换密码显示/隐藏
+        togglePassword.addEventListener('click', function() {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            this.innerHTML = type === 'password' ? '<i class="far fa-eye"></i>' : '<i class="far fa-eye-slash"></i>';
+        });
+
+        // 显示消息
+        function showMessage(text, type) {
+            messageEl.textContent = text;
+            messageEl.className = 'message ' + type;
+            messageEl.style.display = 'block';
+
+            // 3秒后自动隐藏消息
+            if (type === 'success') {
+                setTimeout(() => {
+                    messageEl.style.display = 'none';
+                }, 3000);
+            }
+        }
+
+        function onSignupSucess(userData){
+        CookieManager.set("user_id",userData.id,{
+            expires: 7, // 7 天
+            secure: false
+        });
+        CookieManager.set("user_name",userData.name,{
+            expires: 7, // 7 天
+            secure: false
+        });
+        CookieManager.set("user_email",userData.email,{
+            expires: 7, // 7 天
+            secure: false
+        });
+        }
+
+        // 表单提交 - 登录
+        signupForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const email = emailInput.value.trim();
+            const name = nameInput.value.trim();
+            const password = passwordInput.value.trim();
+            const check_password = checkpasswordInput.value.trim();
+
+            // 简单的客户端验证
+            if (!email || !name || !password || !check_password) {
+                showMessage('请填写邮箱、用户名和密码', 'error');
+                return;
+            }
+
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                showMessage('请输入有效的邮箱地址', 'error');
+                return;
+            }
+
+            if(!/^[\u4e00-\u9fa5a-zA-Z]{2,12}$/.test(name)) {
+                showMessage("用户名只能是中文或英文字母，长度2-12");
+                return;
+            }
+
+            if(password !== check_password) {
+                showMessage("两次输入密码不一致");
+                return;
+            }
+
+            // 禁用登录按钮防止重复提交
+            signupBtn.disabled = true;
+            signupBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> 登录中...';
+
+            try {
+                // 调用登录API
+                const response = await fetch('http://localhost:8080/api/signup', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        email: email,
+                        name: name,
+                        password: password
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    showMessage('注册成功！正在跳转...', 'success');
+
+                    //添加cookie
+                    const user = await data.data;
+                    onSignupSucess(user);
+
+                    location.assign("/");
+                    console.log('注册成功，响应数据:', data);
+                } else {
+                    showMessage(data.message || '注册失败，请检查邮箱和密码', 'error');
+                }
+            } catch (error) {
+                console.error('注册失败:', error);
+                showMessage('无法连接到服务器，请检查网络连接', 'error');
+            } finally {
+                // 恢复登录按钮状态
+                signupBtn.disabled = false;
+                signupBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> 注册';
+            }
+        });
+
+        // 注册按钮点击事件
+        loginBtn.addEventListener('click', function() {
+            location.assign("/login");
+        });
+
+
+        // 添加输入框动画效果
+        const inputs = document.querySelectorAll('.input-field');
+        inputs.forEach(input => {
+            // 添加焦点效果
+            input.addEventListener('focus', function() {
+                this.parentElement.style.transform = 'translateY(-2px)';
+            });
+
+            input.addEventListener('blur', function() {
+                this.parentElement.style.transform = 'translateY(0)';
+            });
+        });
+    });
+</script>
+</body>
+</html>

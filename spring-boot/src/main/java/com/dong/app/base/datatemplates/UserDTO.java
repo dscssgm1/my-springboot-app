@@ -22,4 +22,8 @@ public class UserDTO {
         this.Email = user.getEmail();
         this.Name = user.getName();
     }
+
+    public static UserDTO tranlatetoDTO(User user){
+        return new UserDTO(user);
+    }
 }

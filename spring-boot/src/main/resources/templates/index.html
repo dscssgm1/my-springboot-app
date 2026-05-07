@@ -4,24 +4,38 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Dawn的网站</title>
+        <script src="/js/CookieManager.js"></script>
     </head>
     <body>
         <header id="header">
             <div>
                 <nav>
                     <a id="login_bt" href="javascript:;">登录</a>
+                    <a id="signup_bt" href="javascript:;">注册</a>
                 </nav>
             </div>
         </header>
 
+        <h1 id="welcome_message" style="display:none">您好，用户名</h1>
+        <h1>欢迎访问Dawn的网站</h1>
 
         <script>
-            const login_bt = document.getElementById("login_bt");
-            login_bt.addEventListener("click", function(e){
-                location.assign("/login")
+            document.addEventListener('DOMContentLoaded', function() {
+                const welcome_h1 = document.getElementById('welcome_message');
+                const login_bt = document.getElementById("login_bt");
+                const signup_bt = document.getElementById("signup_bt");
+                login_bt.addEventListener("click", function(e){
+                    location.assign("/login");
+                });
+                signup_bt.addEventListener("click", function(e){
+                    location.assign("/signup");
+                });
+                user_name = CookieManager.get("user_name")
+                if (user_name !== null){
+                    welcome_h1.textContent="您好,"+user_name;
+                    welcome_h1.style.display = "block";
+                }
             });
         </script>
-
-        <h1>你好，我是dawn</h1>
     </body>
 </html>

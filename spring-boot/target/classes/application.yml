@@ -5,6 +5,7 @@ spring:
     url: jdbc:mysql://localhost:3306/my_spring_app?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
     username: app
     password: Dd18809775595
+    type: com.zaxxer.hikari.HikariDataSource
     driver-class-name: com.mysql.cj.jdbc.Driver
     hikari:
       auto-commit: false
@@ -13,6 +14,10 @@ spring:
       max-lifetime: 60000
       maximum-pool-size: 20
       minimum-idle: 1
+
+mybatis-plus:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.dong.app.base.datatemplates
 
 pebble:
   # 默认为".peb"，改为"":

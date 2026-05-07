@@ -4,206 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>用户登录</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
-        }
-
-        body {
-            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
-
-        .login-container {
-            background-color: rgba(255, 255, 255, 0.95);
-            border-radius: 16px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-            width: 100%;
-            max-width: 420px;
-            padding: 40px 35px;
-            transition: transform 0.3s ease;
-        }
-
-        .login-container:hover {
-            transform: translateY(-5px);
-        }
-
-        .login-header {
-            text-align: center;
-            margin-bottom: 30px;
-        }
-
-        .login-header h1 {
-            color: #333;
-            font-size: 28px;
-            font-weight: 600;
-            margin-bottom: 8px;
-        }
-
-        .login-header p {
-            color: #666;
-            font-size: 15px;
-        }
-
-        .form-group {
-            margin-bottom: 22px;
-        }
-
-        .form-label {
-            display: block;
-            margin-bottom: 8px;
-            color: #444;
-            font-weight: 500;
-            font-size: 15px;
-        }
-
-        .input-field {
-            width: 100%;
-            padding: 14px 16px;
-            border: 2px solid #e1e5e9;
-            border-radius: 10px;
-            font-size: 16px;
-            transition: all 0.3s;
-            background-color: #f9fafb;
-        }
-
-        .input-field:focus {
-            outline: none;
-            border-color: #4d90fe;
-            background-color: white;
-            box-shadow: 0 0 0 3px rgba(77, 144, 254, 0.1);
-        }
-
-        .input-field::placeholder {
-            color: #aaa;
-        }
-
-        .btn {
-            display: block;
-            width: 100%;
-            padding: 15px;
-            border: none;
-            border-radius: 10px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s;
-            text-align: center;
-        }
-
-        .btn-primary {
-            background: linear-gradient(to right, #4d90fe, #2a7de1);
-            color: white;
-            margin-bottom: 15px;
-        }
-
-        .btn-primary:hover {
-            background: linear-gradient(to right, #3a7de8, #1a6bd1);
-            box-shadow: 0 4px 12px rgba(42, 125, 225, 0.3);
-        }
-
-        .btn-secondary {
-            background-color: #f0f2f5;
-            color: #333;
-            margin-bottom: 10px;
-        }
-
-        .btn-secondary:hover {
-            background-color: #e4e6e9;
-        }
-
-        .btn-link {
-            background-color: transparent;
-            color: #4d90fe;
-            font-weight: 500;
-        }
-
-        .btn-link:hover {
-            text-decoration: underline;
-            background-color: rgba(77, 144, 254, 0.05);
-        }
-
-        .divider {
-            display: flex;
-            align-items: center;
-            margin: 20px 0;
-            color: #999;
-        }
-
-        .divider::before,
-        .divider::after {
-            content: "";
-            flex: 1;
-            height: 1px;
-            background-color: #e1e5e9;
-        }
-
-        .divider-text {
-            padding: 0 15px;
-            font-size: 14px;
-        }
-
-        .footer-links {
-            display: flex;
-            justify-content: space-between;
-            margin-top: 20px;
-        }
-
-        .message {
-            padding: 12px 15px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-            display: none;
-            font-size: 14px;
-        }
-
-        .success {
-            background-color: #e7f7ef;
-            color: #0a8f4e;
-            border: 1px solid #a8e6c1;
-        }
-
-        .error {
-            background-color: #fde8e8;
-            color: #c53030;
-            border: 1px solid #fbb6b6;
-        }
-
-        .password-wrapper {
-            position: relative;
-        }
-
-        .toggle-password {
-            position: absolute;
-            right: 15px;
-            top: 50%;
-            transform: translateY(-50%);
-            background: none;
-            border: none;
-            color: #777;
-            cursor: pointer;
-            font-size: 18px;
-        }
-
-        @media (max-width: 480px) {
-            .login-container {
-                padding: 30px 25px;
-            }
-
-            .footer-links {
-                flex-direction: column;
-                gap: 10px;
-            }
-        }
-    </style>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="/js/CookieManager.js"></script>
 </head>
 <body>
 <div class="login-container">
@@ -220,14 +21,12 @@
             <input type="email" id="email" class="input-field" placeholder="请输入邮箱地址" required>
         </div>
 
-        <div class="form-group">
+        <div class="password-wrapper">
             <label for="password" class="form-label">密码</label>
-            <div class="password-wrapper">
-                <input type="password" id="password" class="input-field" placeholder="请输入密码" required>
-                <button type="button" class="toggle-password" id="togglePassword">
-                    <i class="far fa-eye"></i>
-                </button>
-            </div>
+            <input type="password" id="password" class="input-field" placeholder="请输入密码" required>
+            <button type="button" class="toggle-password" id="togglePassword">
+                <i class="far fa-eye"></i>
+            </button>
         </div>
 
         <button type="submit" class="btn btn-primary" id="loginBtn">
@@ -285,6 +84,21 @@
             }
         }
 
+        function onLoginSucess(userData){
+        CookieManager.set("user_id",userData.id,{
+            expires: 7, // 7 天
+            secure: false
+        });
+        CookieManager.set("user_name",userData.name,{
+            expires: 7, // 7 天
+            secure: false
+        });
+        CookieManager.set("user_email",userData.email,{
+            expires: 7, // 7 天
+            secure: false
+        });
+        }
+
         // 表单提交 - 登录
         loginForm.addEventListener('submit', async function(e) {
             e.preventDefault();
@@ -322,20 +136,20 @@
 
                 const data = await response.json();
 
-                if (response.ok) {
+                if (data.success) {
                     showMessage('登录成功！正在跳转...', 'success');
-                    // 在实际应用中，这里会处理登录成功后的操作，比如重定向
-                    console.log('登录成功，响应数据:', data);
 
-                    // 模拟跳转延迟
-                    setTimeout(() => {
-                        showMessage('登录成功！欢迎回来。', 'success');
-                    }, 1000);
+                    //添加cookie
+                    const user = await data.data;
+                    onLoginSucess(user);
+
+                    location.assign("/")
+                    console.log('登录成功，响应数据:', data);
                 } else {
                     showMessage(data.message || '登录失败，请检查邮箱和密码', 'error');
                 }
             } catch (error) {
-                console.error('登录错误:', error);
+                console.error('登录失败:', error);
                 showMessage('无法连接到服务器，请检查网络连接', 'error');
             } finally {
                 // 恢复登录按钮状态
@@ -346,35 +160,15 @@
 
         // 注册按钮点击事件
         registerBtn.addEventListener('click', function() {
-            showMessage('注册功能正在开发中，即将上线！', 'success');
-            // 实际应用中这里会跳转到注册页面
-            console.log('跳转到注册页面');
+            location.assign("/signup")
         });
 
         // 忘记密码按钮点击事件
         forgotBtn.addEventListener('click', function() {
-            const email = emailInput.value.trim();
-
-            if (!email) {
-                showMessage('请输入邮箱地址以找回密码', 'error');
-                emailInput.focus();
-                return;
-            }
-
-            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-                showMessage('请输入有效的邮箱地址', 'error');
-                return;
-            }
-
-            showMessage(`密码重置链接已发送到 ${email}，请查收邮件`, 'success');
-            // 实际应用中这里会调用忘记密码API
-            console.log(`发送密码重置邮件到: ${email}`);
+            showMessage('重置密码功能正在开发中，即将上线！', 'success');
+            // 实际应用中这里会跳转到注册页面
+            console.log('跳转到重置密码页面');
         });
-
-        // 示例数据填充（开发时方便测试）
-        // 在实际生产环境中应该移除这部分
-        emailInput.value = "user@example.com";
-        passwordInput.value = "password123";
 
         // 添加输入框动画效果
         const inputs = document.querySelectorAll('.input-field');

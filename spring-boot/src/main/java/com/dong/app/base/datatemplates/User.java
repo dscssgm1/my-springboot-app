@@ -1,11 +1,16 @@
 package com.dong.app.base.datatemplates;
 
+import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.TableName;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
 
 @Component
 @Scope("prototype")
+@TableName("users")
 public class User {
+    @TableId(type = IdType.AUTO)
     private long Id;
     private String Email;
     private String Name;
