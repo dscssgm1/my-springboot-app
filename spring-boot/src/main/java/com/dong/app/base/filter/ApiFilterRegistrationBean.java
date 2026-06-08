@@ -21,7 +21,6 @@ public class ApiFilterRegistrationBean extends FilterRegistrationBean<Filter> {
     static class ApiFilter implements Filter{
         @Override
         public void doFilter(ServletRequest servletRequest, ServletResponse servletResponse, FilterChain filterChain) throws IOException, ServletException {
-            System.out.println(servletRequest.getRequestId());
             filterChain.doFilter(servletRequest,servletResponse);
         }
     }

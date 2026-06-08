@@ -12,15 +12,15 @@ import java.util.List;
 public class Validators {
     @Autowired
     List<Validator> validators;
-	
-	@Before("execution(public * com.dong.app.base.service.UserService.*(..)) && args(email, password, name)")
+
+	//@Before("execution(public * com.dong.app.base.service.UserService.*(..)) && args(email, password, name)")
     public void sign_up_validate(String email, String password, String name) {
 		for (Validator validator : this.validators) {
 			validator.validate(email, password, name);
 		}
     }
-	
-	@Before("execution(public * com.dong.app.base.service.UserService.*(..)) && args(email, password)")
+
+	//@Before("execution(public * com.dong.app.base.service.UserService.*(..)) && args(email, password)")
 	public void log_in_validate(String email, String password) {
 		String name = "Dawn";
 		this.sign_up_validate(email, password, name);

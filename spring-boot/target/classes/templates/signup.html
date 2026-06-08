@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>用户注册</title>
     <script src="/js/CookieManager.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/static/css/style.css">
 </head>
 <body>
 <div class="login-container">
@@ -158,11 +160,6 @@
 
                 if (data.success) {
                     showMessage('注册成功！正在跳转...', 'success');
-
-                    //添加cookie
-                    const user = await data.data;
-                    onSignupSucess(user);
-
                     location.assign("/");
                     console.log('注册成功，响应数据:', data);
                 } else {

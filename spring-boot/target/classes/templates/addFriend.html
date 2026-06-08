@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>添加好友</title>
+    <script src="/js/CookieManager.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="login-container">
+    <div class="login-header">
+        <h1>添加好友</h1>
+        <p>输入好友的邮箱地址查找并添加好友</p>
+    </div>
+
+    <div id="message" class="message"></div>
+
+    <div class="form-group">
+        <label for="friendEmail" class="form-label">好友邮箱</label>
+        <input type="email" id="friendEmail" class="input-field" placeholder="请输入好友的邮箱地址" required>
+    </div>
+
+    <button class="btn btn-primary" id="searchBtn">
+        <i class="fas fa-search"></i> 查找
+    </button>
+
+    <!-- 搜索结果区域 -->
+    <div id="searchResult" class="search-result" style="display:none;">
+        <div class="user-info">
+            <div class="info-item">
+                <span class="info-label">用户名：</span>
+                <span class="info-value" id="resultName"></span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">邮箱：</span>
+                <span class="info-value" id="resultEmail"></span>
+            </div>
+        </div>
+        <button class="btn btn-primary" id="addFriendBtn">
+            <i class="fas fa-user-plus"></i> 添加好友
+        </button>
+    </div>
+
+    <div class="divider">
+        <span class="divider-text">或</span>
+    </div>
+
+    <button class="btn btn-secondary" id="backBtn">
+        <i class="fas fa-arrow-left"></i> 返回首页
+    </button>
+
+    <div class="footer-links">
+        <span>© 2023 登录系统</span>
+        <span>v1.0.0</span>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const friendEmailInput = document.getElementById('friendEmail');
+        const searchBtn = document.getElementById('searchBtn');
+        const addFriendBtn = document.getElementById('addFriendBtn');
+        const backBtn = document.getElementById('backBtn');
+        const messageEl = document.getElementById('message');
+        const searchResult = document.getElementById('searchResult');
+        const resultName = document.getElementById('resultName');
+        const resultEmail = document.getElementById('resultEmail');
+
+        let foundUserId = null;
+
+        // 显示消息
+        function showMessage(text, type) {
+            messageEl.textContent = text;
+            messageEl.className = 'message ' + type;
+            messageEl.style.display = 'block';
+
+            if (type === 'success') {
+                setTimeout(() => {
+                    messageEl.style.display = 'none';
+                }, 3000);
+            }
+        }
+
+        // 返回首页
+        backBtn.addEventListener('click', function() {
+            location.assign('/');
+        });
+
+        // 查找好友
+        searchBtn.addEventListener('click', async function() {
+            const email = friendEmailInput.value.trim();
+
+            if (!email) {
+                showMessage('请输入好友的邮箱地址', 'error');
+                return;
+            }
+
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                showMessage('请输入有效的邮箱地址', 'error');
+                return;
+            }
+
+            // 隐藏之前的结果
+            searchResult.style.display = 'none';
+            foundUserId = null;
+
+            searchBtn.disabled = true;
+            searchBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> 查找中...';
+
+            try {
+                const response = await fetch('http://localhost:8080/api/findfriend', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        email: email
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success && data.data) {
+                    resultName.textContent = data.data.name;
+                    resultEmail.textContent = data.data.email;
+                    foundUserId = data.data.id;
+                    searchResult.style.display = 'block';
+                    showMessage('', 'success');  // 清除之前的错误消息
+                } else {
+                    showMessage(data.message || '未找到该用户', 'error');
+                }
+            } catch (error) {
+                console.error('查找失败:', error);
+                showMessage('无法连接到服务器，请检查网络连接', 'error');
+            } finally {
+                searchBtn.disabled = false;
+                searchBtn.innerHTML = '<i class="fas fa-search"></i> 查找';
+            }
+        });
+
+        // 支持回车查找
+        friendEmailInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                searchBtn.click();
+            }
+        });
+
+        // 添加好友
+        addFriendBtn.addEventListener('click', async function() {
+            if (!foundUserId) {
+                showMessage('请先查找用户', 'error');
+                return;
+            }
+
+            addFriendBtn.disabled = true;
+            addFriendBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> 添加中...';
+
+            try {
+                const response = await fetch('http://localhost:8080/api/addfriend', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        id: foundUserId
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    showMessage('好友添加成功！', 'success');
+                    searchResult.style.display = 'none';
+                    friendEmailInput.value = '';
+                    foundUserId = null;
+                } else {
+                    showMessage(data.message || '添加好友失败', 'error');
+                }
+            } catch (error) {
+                console.error('添加好友失败:', error);
+                showMessage('无法连接到服务器，请检查网络连接', 'error');
+            } finally {
+                addFriendBtn.disabled = false;
+                addFriendBtn.innerHTML = '<i class="fas fa-user-plus"></i> 添加好友';
+            }
+        });
+
+        // 输入框动画效果
+        const inputs = document.querySelectorAll('.input-field');
+        inputs.forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.style.transform = 'translateY(-2px)';
+            });
+            input.addEventListener('blur', function() {
+                this.parentElement.style.transform = 'translateY(0)';
+            });
+        });
+    });
+</script>
+</body>
+</html>

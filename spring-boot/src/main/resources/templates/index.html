@@ -5,36 +5,180 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Dawn的网站</title>
         <script src="/js/CookieManager.js"></script>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+        <link rel="stylesheet" href="/static/css/style.css">
+        <style>
+            /* 遮罩层 */
+            .modal-overlay {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.5);
+                z-index: 1000;
+                justify-content: center;
+                align-items: center;
+            }
+            .modal-overlay.show {
+                display: flex;
+            }
+            /* 弹框 */
+            .modal {
+                background: #fff;
+                border-radius: 8px;
+                padding: 30px 40px;
+                text-align: center;
+                max-width: 400px;
+                width: 90%;
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            }
+            .modal p {
+                font-size: 16px;
+                color: #333;
+                margin: 0 0 24px 0;
+            }
+            .modal .btn-group {
+                display: flex;
+                gap: 12px;
+                justify-content: center;
+            }
+            .modal .btn {
+                padding: 8px 28px;
+                border: none;
+                border-radius: 4px;
+                font-size: 14px;
+                cursor: pointer;
+            }
+            .modal .btn-confirm {
+                background: #e74c3c;
+                color: #fff;
+            }
+            .modal .btn-confirm:hover {
+                background: #c0392b;
+            }
+            .modal .btn-cancel {
+                background: #bdc3c7;
+                color: #fff;
+            }
+            .modal .btn-cancel:hover {
+                background: #95a5a6;
+            }
+        </style>
     </head>
     <body>
         <header id="header">
             <div>
                 <nav>
-                    <a id="login_bt" href="javascript:;">登录</a>
-                    <a id="signup_bt" href="javascript:;">注册</a>
+                    {% if user == null %}
+                        <a id="login_bt" href="javascript:;">登录</a>
+                        <a id="signup_bt" href="javascript:;">注册</a>
+                    {% else %}
+                        <a id="chat_bt" href="javascript:;">聊天</a>
+                        <a id="addfriend_bt" href="javascript:;">添加好友</a>
+                        <a id="logout_bt" href="javascript:;">退出登录</a>
+                        <a id="deregister_bt" href="javascript:;">注销账号</a>
+                    {% endif %}
                 </nav>
             </div>
         </header>
 
-        <h1 id="welcome_message" style="display:none">您好，用户名</h1>
+        {% if user != null %}
+            <h1 id="welcome_message">您好，{{user.name}}</h1>
+        {% else %}
+            <h1 id="welcome_message">您好，请登录</h1>
+        {% endif %}
         <h1>欢迎访问Dawn的网站</h1>
+
+        <!-- 退出登录确认弹框 -->
+        <div class="modal-overlay" id="logoutModal">
+            <div class="modal">
+                <p id="logoutModalText">确定要退出登录吗？</p>
+                <div class="btn-group" id="logoutModalBtns">
+                    <button class="btn btn-confirm" id="logoutConfirmBtn">是</button>
+                    <button class="btn btn-cancel" id="logoutCancelBtn">否</button>
+                </div>
+            </div>
+        </div>
 
         <script>
             document.addEventListener('DOMContentLoaded', function() {
-                const welcome_h1 = document.getElementById('welcome_message');
                 const login_bt = document.getElementById("login_bt");
                 const signup_bt = document.getElementById("signup_bt");
-                login_bt.addEventListener("click", function(e){
-                    location.assign("/login");
-                });
-                signup_bt.addEventListener("click", function(e){
-                    location.assign("/signup");
-                });
-                user_name = CookieManager.get("user_name")
-                if (user_name !== null){
-                    welcome_h1.textContent="您好,"+user_name;
-                    welcome_h1.style.display = "block";
+                const chat_bt = document.getElementById("chat_bt");
+                const addfriend_bt = document.getElementById("addfriend_bt");
+                const logout_bt = document.getElementById("logout_bt");
+                const deregister_bt = document.getElementById("deregister_bt");
+                const logoutModal = document.getElementById("logoutModal");
+                const logoutModalText = document.getElementById("logoutModalText");
+                const logoutModalBtns = document.getElementById("logoutModalBtns");
+                const logoutConfirmBtn = document.getElementById("logoutConfirmBtn");
+                const logoutCancelBtn = document.getElementById("logoutCancelBtn");
+
+                if (login_bt) {
+                    login_bt.addEventListener("click", function(e){
+                        location.assign("/login");
+                    });
                 }
+                if (signup_bt) {
+                    signup_bt.addEventListener("click", function(e){
+                        location.assign("/signup");
+                    });
+                }
+                if (chat_bt) {
+                    chat_bt.addEventListener("click", function(e){
+                        location.assign("/chat");
+                    });
+                }
+                if (addfriend_bt) {
+                    addfriend_bt.addEventListener("click", function(e){
+                        location.assign("/addfriend");
+                    });
+                }
+                if (logout_bt) {
+                    logout_bt.addEventListener("click", function(e){
+                        // 显示确认弹框
+                        logoutModalText.textContent = '确定要退出登录吗？';
+                        logoutModalBtns.style.display = 'flex';
+                        logoutModal.classList.add('show');
+                    });
+                }
+                if (deregister_bt) {
+                    deregister_bt.addEventListener("click", function(e){
+                        location.assign("/deregister");
+                    });
+                }
+
+                // 点击"是" — 确认退出
+                logoutConfirmBtn.addEventListener("click", async function(){
+                    logoutModalBtns.style.display = 'none';
+                    logoutModalText.textContent = '登出成功';
+
+                    try {
+                        await fetch('http://localhost:8080/api/logout', {
+                            method: 'POST'
+                        });
+                    } catch (error) {
+                        // 即使请求失败也继续退出流程
+                    }
+
+                    setTimeout(() => {
+                        location.assign('/');
+                    }, 1500);
+                });
+
+                // 点击"否" — 取消
+                logoutCancelBtn.addEventListener("click", function(){
+                    logoutModal.classList.remove('show');
+                });
+
+                // 点击遮罩层关闭
+                logoutModal.addEventListener("click", function(e){
+                    if (e.target === logoutModal) {
+                        logoutModal.classList.remove('show');
+                    }
+                });
             });
         </script>
     </body>
